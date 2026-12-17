@@ -12,7 +12,9 @@ if [ -f app.pid ]; then
 fi
 
 # Create virtual environment if missing
-if [ ! -f venv/bin/python ]; then
+if [ ! -f venv/bin/python ] || ! venv/bin/python -m pip --version >/dev/null 2>&1; then
+    echo "Recreating virtual environment..."
+    rm -rf venv
     python3 -m venv venv
 fi
 
