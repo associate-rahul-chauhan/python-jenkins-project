@@ -1,7 +1,6 @@
 #!/bin/bash
 
 set -e
-
 # Jenkins workspace
 cd "$(dirname "$0")"
 
